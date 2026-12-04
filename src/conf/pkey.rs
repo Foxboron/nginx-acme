@@ -18,7 +18,7 @@ pub enum PrivateKey {
 
 impl Default for PrivateKey {
     fn default() -> Self {
-        Self::Ecdsa(256)
+        Self::Ecdsa(384)
     }
 }
 
@@ -53,8 +53,8 @@ impl TryFrom<ngx_str_t> for PrivateKey {
 
         let p = match split.0 {
             b"ecdsa" => match split.1 {
-                None | Some(b"256") => PrivateKey::Ecdsa(256),
-                Some(b"384") => PrivateKey::Ecdsa(384),
+                Some(b"256") => PrivateKey::Ecdsa(256),
+                None | Some(b"384") => PrivateKey::Ecdsa(384),
                 Some(b"521") => PrivateKey::Ecdsa(521),
                 _ => return Err(PKeyParseError::Curve),
             },
